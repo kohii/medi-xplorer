@@ -4,6 +4,9 @@ allowBuilds:
   unrs-resolver: true
   workerd: true
 minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - "@opennextjs/cloudflare"
+  - "@opennextjs/aws"
 # 上流が脆弱なバージョンを exact pin している間接依存を修正版へ上げる。
 # 上流が修正版に上げたら削除する。
 overrides:
