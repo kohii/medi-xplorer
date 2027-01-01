@@ -4,13 +4,23 @@ allowBuilds:
   unrs-resolver: true
   workerd: true
 minimumReleaseAge: 1440
-minimumReleaseAgeExclude:
-  - "@opennextjs/cloudflare"
-  - "@opennextjs/aws"
 # 上流が脆弱なバージョンを exact pin している間接依存を修正版へ上げる。
 # 上流が修正版に上げたら削除する。
 overrides:
   # @node-minify/core (via @opennextjs/aws) pins glob 10.3.3 (GHSA-5j98-mcp5-4vw2)
   "@node-minify/core>glob": ^10.5.0
+  # @opennextjs/cloudflare pins glob 14.0.7 (GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553)
+  "@opennextjs/cloudflare>glob": ^14.0.9
+  # eslint pins cross-spawn 7.0.6 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f)
+  "eslint>cross-spawn": ^7.1.2
   # miniflare (via wrangler) pins undici 7.29.1 (GHSA-4qv8-2p9j-2685 ほか)
   "miniflare>undici": ^7.30.1
+  # miniflare / webpack-bundle-analyzer pin vulnerable ws
+  "miniflare>ws": ^8.23.4
+  "webpack-bundle-analyzer>ws": ^7.5.16
+  # eslint-config-next / others pin js-yaml 4.1.x (GHSA-2xrw-5p2q-h55j)
+  js-yaml: ^4.3.3
+  # @node-minify/terser pins terser 5.46.0 (GHSA-6jpm-p5cq-9q44)
+  "@node-minify/terser>terser": ^5.51.3
+  # glob@14 ships minimatch <11.0.25 (GHSA-p9q2-3w37-w9wr ほか)
+  "glob>minimatch": ^11.0.25
